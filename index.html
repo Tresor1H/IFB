@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fleurbielieve — Croire et Inspirer</title>
+  <meta name="description" content="Fleurbielieve — Croire en soi, se lancer, partager son savoir-faire. Une structure de communication et d'accompagnement inspirante.">
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a2e0d6f6a2.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <img src="images/logo.png" alt="Fleurbielieve Logo">
+      <span>Fleurbielieve</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#vision">Vision</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </div>
+  </header>
+
+  <!-- SECTION ACCUEIL -->
+  <section id="accueil" class="hero">
+    <video autoplay muted loop playsinline class="hero-video">
+      <source src="videos/ifb.mp4" type="video/mp4">
+      Votre navigateur ne supporte pas la vidéo.
+    </video>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <h1>Fleurbielieve</h1>
+      <p class="tagline"> <strong>Croire en soi, se lancer, partager son savoir-faire</strong> </p>
+      <p class="hero-description">
+        <strong>Structure de communication au service de la communauté, spécialisée dans 
+        l'événementiel, le digital et l'accompagnement des jeunes talents.</strong>
+      </p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="scrollToSection('services')">Découvrir nos services</button>
+        <button class="btn-secondary" onclick="openWhatsApp()">Contact WhatsApp</button>
+      </div>
+    </div>
+
+    <a href="#apropos" class="scroll-down">
+      <i class="fas fa-chevron-down"></i>
+    </a>
+  </section>
+
+  <!-- RECHERCHE DE SERVICES -->
+  <section class="search-section">
+    <div class="container">
+      <h2>Trouvez le service parfait</h2>
+      <p class="section-intro">Recherchez parmi nos services de communication et d'événementiel</p>
+      
+      <div class="search-container">
+        <div class="search-box">
+          <input type="text" id="serviceSearch" placeholder="Rechercher un service (animation, digital, décoration...)">
+          <button onclick="performSearch()">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+        <div class="search-filters">
+          <button class="filter-btn active" data-filter="all">Tous</button>
+          <button class="filter-btn" data-filter="animation">Animation</button>
+          <button class="filter-btn" data-filter="digital">Digital</button>
+          <button class="filter-btn" data-filter="decoration">Décoration</button>
+          <button class="filter-btn" data-filter="creatif">Créatif</button>
+          <button class="filter-btn" data-filter="formation">Formation</button>
+        </div>
+      </div>
+      
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </section>
+
+  <!-- SECTION À PROPOS -->
+  <section id="apropos" class="section">
+    <div class="container">
+      <h2>Notre Mission</h2>
+      <p class="section-intro">
+        Chez Fleurbielieve, nous croyons au pouvoir du rêve et de la persévérance. 
+        Notre mission est d'inspirer, d'accompagner et de former les jeunes à transformer 
+        leurs talents en véritables potentialités.
+      </p>
+      
+      <div class="mission-grid">
+        <div class="mission-card">
+          <div class="mission-icon">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h3>Croire en soi</h3>
+          <p>Développer la confiance et l'estime de soi pour oser entreprendre</p>
+        </div>
+        
+        <div class="mission-card">
+          <div class="mission-icon">
+            <i class="fas fa-rocket"></i>
+          </div>
+          <h3>Se lancer</h3>
+          <p>Passer à l'action et concrétiser ses projets avec accompagnement</p>
+        </div>
+        
+        <div class="mission-card">
+          <div class="mission-icon">
+            <i class="fas fa-share-alt"></i>
+          </div>
+          <h3>Partager</h3>
+          <p>Transmettre son savoir-faire et inspirer la communauté</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION SERVICES -->
+  <section id="services" class="section alt-bg">
+    <div class="container">
+      <h2>Nos Services</h2>
+      <p class="section-intro">
+        Des solutions complètes en communication, événementiel et digital 
+        pour valoriser votre image et vos projets.
+      </p>
+      
+      <div class="services-grid" id="servicesGrid">
+        <!-- Les services seront chargés dynamiquement -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION VISION -->
+  <section id="vision" class="section vision-section">
+    <div class="container">
+      <h2>Notre Vision 2030</h2>
+      <p class="section-intro">
+        D'ici 2030, Fleurbielieve ambitionne de devenir une référence en communication 
+        et d'accompagner au moins
+      </p>
+      
+      <div class="counter-container">
+        <div class="counter" id="youngCounter">0</div>
+        <div class="counter-label">jeunes vers la réussite professionnelle</div>
+      </div>
+      
+      <div class="vision-objectives">
+        <div class="objective">
+          <i class="fas fa-check-circle"></i>
+          <span>Inspirer et former les jeunes talents</span>
+        </div>
+        <div class="objective">
+          <i class="fas fa-check-circle"></i>
+          <span>Transformer les talents en potentialités</span>
+        </div>
+        <div class="objective">
+          <i class="fas fa-check-circle"></i>
+          <span>Créer des partenariats stratégiques</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION CONTACT -->
+  <section id="contact" class="section alt-bg">
+    <div class="container">
+      <h2>Nous Contacter</h2>
+      <p class="section-intro">Vous avez un projet, une idée ou une collaboration ? Parlons-en !</p>
+      
+      <div class="contact-content">
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <h4>Email</h4>
+              <p>contact@fleurbielieve.com</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <h4>Téléphone</h4>
+              <p>+228 98 09 04 70</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-whatsapp"></i>
+            <div>
+              <h4>WhatsApp</h4>
+              <p>Contacter directement via WhatsApp</p>
+              <button class="btn-whatsapp" onclick="openWhatsApp()">
+                <i class="fab fa-whatsapp"></i> Nous écrire sur WhatsApp
+              </button>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <h4>Service</h4>
+              <p>Au service de toute la communauté</p>
+            </div>
+          </div>
+        </div>
+        
+        <form class="contact-form" id="contactForm">
+          <input type="text" placeholder="Votre nom" required>
+          <input type="email" placeholder="Votre email" required>
+          <input type="text" placeholder="Sujet" required>
+          <textarea placeholder="Votre message" rows="5" required></textarea>
+          <button type="submit" class="btn-primary">Envoyer le message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="logo">
+            <img src="images/logo.png" alt="Fleurbielieve Logo">
+            <span>Fleurbielieve</span>
+          </div>
+          <p>Structure de communication au service de la communauté</p>
+          <button class="btn-whatsapp footer-whatsapp" onclick="openWhatsApp()">
+            <i class="fab fa-whatsapp"></i> Contact WhatsApp
+          </button>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#" onclick="filterServicesByCategory('animation')">Animation d'événements</a></li>
+            <li><a href="#" onclick="filterServicesByCategory('digital')">Marketing Digital</a></li>
+            <li><a href="#" onclick="filterServicesByCategory('planification')">Planification</a></li>
+            <li><a href="#" onclick="filterServicesByCategory('decoration')">Décoration</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Liens rapides</h4>
+          <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#vision">Vision</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Réseaux sociaux</h4>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+          <div class="footer-contact">
+            <p><i class="fas fa-phone"></i> +228 98 09 04 70</p>
+            <p><i class="fas fa-envelope"></i> contact@fleurbielieve.com</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2025 Fleurbielieve — Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOUTON WHATSAPP FLOATING -->
+  <div class="whatsapp-float" onclick="openWhatsApp()">
+    <i class="fab fa-whatsapp"></i>
+    <span class="whatsapp-tooltip">Contactez-nous</span>
+  </div>
+
+</body>
+</html>
